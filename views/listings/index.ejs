@@ -1,94 +1,200 @@
 <% layout("/layouts/boilerplate.ejs") %>
 
-  <style>
-    .filters{
-      margin-top: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+<style>
+  .filters-container {
+    margin-top: 1rem;
+    padding: 0 1rem;
+  }
+  
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .filter {
+    text-align: center;
+    opacity: 0.8;
+    flex-shrink: 0;
+    min-width: 60px;
+  }
+  
+  .filter:hover {
+    opacity: 1;
+    cursor: pointer;
+  }
+  
+  .filter i {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  
+  .filter p {
+    font-size: 0.75rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+  
+  .tax-info {
+    display: none;
+  }
+  
+  .tax-toggle {
+    border: 1px solid #ddd;
+    border-radius: 1rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .tax-toggle label {
+    font-size: 0.9rem;
+    margin: 0;
+    margin-left: 0.5rem;
+  }
+
+  /* Mobile-specific styles */
+  @media (max-width: 768px) {
+    .filters-container {
+      padding: 0 0.5rem;
     }
-    .filter{
-      text-align: center;
-      margin-right: 2rem;
-      margin-top: 1rem;
-      opacity: 0.8;
+    
+    .filters {
+      justify-content: space-between;
+      gap: 0.5rem;
     }
-    .filter:hover {
-      opacity: 1;
-      cursor: pointer;
+    
+    .filter {
+      min-width: 50px;
+      max-width: 70px;
     }
+    
+    .filter i {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    
     .filter p {
+      font-size: 0.65rem;
+      word-wrap: break-word;
+    }
+    
+    .tax-toggle {
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.75rem;
+      max-width: 100%;
+      justify-content: center;
+    }
+    
+    .tax-toggle label {
       font-size: 0.8rem;
     }
-    .tax-info {
-      display: none;
-    }
-    .tax-toggle {
-      border: 1px solid black;
-      border-radius: 1rem;
-      height: 3rem;
-      padding: 1rem;
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-    }
-  </style>
-    <div class="filters">
-      <div class="filter">
-        <div><i class="fa-solid fa-fire"></i></div>
-        <p>Trending</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-bed"></i></div>
-        <p>Rooms</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-mountain-city"></i></div>
-        <p>Iconic Cities</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-mountain"></i></div>
-        <p>Mountains</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-place-of-worship"></i></div>
-        <p>Castles</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-person-swimming"></i></div>
-        <p>Amazing Pools</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-campground"></i></div>
-        <p>Camping</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-cow"></i></div>
-        <p>Farms</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-snowflake"></i></div>
-        <p>Arctic</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-igloo"></i></div>
-        <p>Domes</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-ferry"></i></div>
-        <p>Boats</p>
-      </div>
+  }
 
-      <div class="tax-toggle">
-        <div class="form-check-reverse form-switch">
-          <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault">
-          <label class="form-check-label" for="flexSwitchCheckDefault">Display total after tax</label>
-        </div>
+  /* Extra small mobile devices */
+  @media (max-width: 480px) {
+    .filters {
+      justify-content: space-around;
+      gap: 0.25rem;
+    }
+    
+    .filter {
+      min-width: 45px;
+      max-width: 60px;
+    }
+    
+    .filter i {
+      font-size: 0.9rem;
+    }
+    
+    .filter p {
+      font-size: 0.6rem;
+    }
+    
+    .tax-toggle {
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+    }
+    
+    .tax-toggle label {
+      font-size: 0.75rem;
+    }
+  }
+
+  /* Ensure proper spacing for listings */
+  .row {
+    margin-top: 1rem;
+  }
+</style>
+
+<div class="filters-container">
+  <div class="filters">
+    <div class="filter">
+      <div><i class="fa-solid fa-fire"></i></div>
+      <p>Trending</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-bed"></i></div>
+      <p>Rooms</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-mountain-city"></i></div>
+      <p>Iconic Cities</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-mountain"></i></div>
+      <p>Mountains</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-place-of-worship"></i></div>
+      <p>Castles</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-person-swimming"></i></div>
+      <p>Amazing Pools</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-campground"></i></div>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-cow"></i></div>
+      <p>Farms</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-snowflake"></i></div>
+      <p>Arctic</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-igloo"></i></div>
+      <p>Domes</p>
+    </div>
+    <div class="filter">
+      <div><i class="fa-solid fa-ferry"></i></div>
+      <p>Boats</p>
+    </div>
+    <div class="tax-toggle ms-auto">
+      <div class="form-check-reverse form-switch">
+        <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault">
+        <label class="form-check-label" for="flexSwitchCheckDefault">Display total after tax</label>
       </div>
     </div>
-  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
-    <% for(let listing of allListings) { %>
-    <a href="/listings/<%= listing._id %>" class="list-link">
+  </div>
+</div>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+  <% for(let listing of allListings) { %>
+  <a href="/listings/<%= listing._id %>" class="list-link">
     <div class="card listing-card">
       <img src="<%= listing.image.url %>" class="card-img-top" 
       alt="listing_image" style="height: 20rem;" />
@@ -101,20 +207,20 @@
         </p>
       </div>
     </div>
-    </a>
-    <% } %>
-  </div>
+  </a>
+  <% } %>
+</div>
 
-  <script>
-    let taxSwitch = document.getElementById("flexSwitchCheckDefault");
-    taxSwitch.addEventListener("click", ()=> {
-      let taxInfo = document.getElementsByClassName("tax-info");
-      for(info of taxInfo) {
-        if(info.style.display != "inline") {
-          info.style.display = "inline";
-        } else {
-          info.style.display = "none";
-        }
+<script>
+  let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+  taxSwitch.addEventListener("click", ()=> {
+    let taxInfo = document.getElementsByClassName("tax-info");
+    for(info of taxInfo) {
+      if(info.style.display != "inline") {
+        info.style.display = "inline";
+      } else {
+        info.style.display = "none";
       }
-    })
-  </script>
+    }
+  })
+</script>
